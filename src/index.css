@@ -1,0 +1,148 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-paper: #F6F4EE;
+  --color-surface: #FFFFFF;
+  --color-ink: #171614;
+  --color-ink-muted: #57534E;
+  --color-line: #E2DDD2;
+  --color-pine: #0F6B4E;
+  --color-pine-soft: #E7F5EE;
+  --color-amber: #B45309;
+  --color-amber-soft: #FEF3C7;
+  --color-vermilion: #C83226;
+  --color-vermilion-soft: #FDECEC;
+  --color-cobalt: #1E40AF;
+  --color-cobalt-soft: #E8EEFD;
+}
+
+:root {
+  color-scheme: light;
+  font-family: var(--font-sans);
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+}
+
+html,
+body {
+  overflow-x: hidden;
+  max-width: 100vw;
+  background-color: #F6F4EE;
+}
+
+.paper-grid {
+  background-color: #F6F4EE;
+  background-image: radial-gradient(rgba(23, 22, 20, 0.065) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom Range Slider */
+input[type="range"].hours-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 8px;
+  border-radius: 9999px;
+  background: #E2DDD2;
+  outline: none;
+}
+
+input[type="range"].hours-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: #171614;
+  border: 3px solid #FFFFFF;
+  box-shadow: 0 2px 6px rgba(23, 22, 20, 0.28);
+  cursor: pointer;
+  transition: transform 140ms ease;
+}
+
+input[type="range"].hours-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.08);
+}
+
+input[type="range"].hours-slider::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: #171614;
+  border: 3px solid #FFFFFF;
+  box-shadow: 0 2px 6px rgba(23, 22, 20, 0.28);
+  cursor: pointer;
+}
+
+/* Domino node ripple animation */
+@keyframes domino-pop {
+  0% {
+    transform: translateY(0) scale(1);
+    filter: drop-shadow(0 0 0 rgba(200, 50, 38, 0));
+  }
+  35% {
+    transform: translateY(-4px) scale(1.03);
+    filter: drop-shadow(0 6px 14px rgba(200, 50, 38, 0.35));
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    filter: drop-shadow(0 2px 6px rgba(200, 50, 38, 0.16));
+  }
+}
+
+.domino-ripple {
+  animation: domino-pop 420ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes dash-flow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+.edge-pulse {
+  stroke-dasharray: 8 4;
+  animation: dash-flow 900ms linear infinite;
+}
+
+@keyframes sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-sheet-in {
+  animation: sheet-in 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .domino-ripple,
+  .edge-pulse,
+  .animate-sheet-in {
+    animation: none !important;
+    transition: none !important;
+  }
+  * {
+    scroll-behavior: auto !important;
+  }
+}
