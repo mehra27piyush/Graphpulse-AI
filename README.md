@@ -92,6 +92,8 @@ npm test
 
 ## Repository & Submission Notes
 
-* **Repository:** `[https://github.com/mehra27piyush/Graphpulse-AI](https://github.com/mehra27piyush/Graphpulse-AI)` (branch: `main`)[span_0](start_span)[span_0](end_span)[span_1](start_span)[span_1](end_span)[span_2](start_span)[span_2](end_span)
-* **Build Artifacts:** `node_modules/` and `dist/` are excluded via `.gitignore` to keep source history clean; generate `dist/` via `npm run build` prior to static hosting[span_3](start_span)[span_3](end_span).
-*
+* **Repository:** https://github.com/mehra27piyush/Graphpulse-AI (branch: `main`)
+* **Build Artifacts:** `node_modules/` and `dist/` are excluded via `.gitignore` to keep source history clean; generate `dist/` via `npm run build` prior to static hosting.
+
+* **Live Demo: **https://graphpulse-ai.vercel.app/
+
